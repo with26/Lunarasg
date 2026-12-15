@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lunara | Carrito</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "primary-dark-30": "#8A5C3D",
+              "primary-dark-20": "#4C6A92",
+              "primary-dark-10": "#626F47",
+              "primary-00": "#f5ecd5d2",
+            },
+            fontFamily: {
+              light: ["Cormorant Garamond", "serif"],
+              medium: ["Quicksand", "sans-serif"],
+              bold: ["Nunito", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="bg-primary-00 font-light min-h-screen flex flex-col">
+    <header
+      class="w-full flex justify-between items-center px-6 py-4 shadow bg-primary-00"
+    >
+      <a href="index.html" class="flex items-center">
+        <img
+          src="img/logo_lunara.webp"
+          alt="Lunara Logo"
+          class="h-20 w-20 rounded-full object-cover shadow-lg border-4 border-primary-dark-10"
+        />
+      </a>
+
+      <div class="flex items-center gap-6">
+        <a
+          href="tienda.html"
+          class="text-primary-dark-10 font-medium hover:underline"
+        >
+          ← Volver a la tienda
+        </a>
+        <a href="carrito.html" class="relative" aria-label="Carrito">
+          <img src="img/icn_carrito.webp" alt="" class="h-8 w-8" />
+          <span
+            id="contador-carrito"
+            class="absolute -top-2 -right-2 bg-primary-dark-10 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center"
+            >0</span
+          >
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-5 md:px-8 py-12">
+      <h1 class="text-4xl font-bold text-primary-dark-10 mb-8">Tu carrito</h1>
+
+      <div id="carrito-container" class="space-y-5"></div>
+
+      <p
+        id="carrito-vacio"
+        class="hidden text-lg text-gray-600 bg-white/70 rounded-xl p-6"
+      >
+        Tu carrito está vacío. Cuando añadas una prenda, aparecerá aquí.
+      </p>
+
+      <section id="resumen-pedido" class="hidden mt-10">
+        <div class="text-right mb-8">
+          <p class="text-2xl font-bold text-primary-dark-10">
+            Total: <span id="total">0,00 €</span>
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+          <h2 class="text-3xl font-bold text-primary-dark-10 mb-2">
+            Datos para tu pedido
+          </h2>
+          <p class="text-gray-600 mb-6">
+            Déjanos tus datos y revisaremos tu pedido. El envío de este
+            formulario no implica un cobro.
+          </p>
+
+          <form
+            id="form-pedido"
+            action="https://formsubmit.co/withneidysierra@gmail.com"
+            method="POST"
+            class="space-y-5"
+          >
+            <input
+              type="hidden"
+              name="_subject"
+              value="Nuevo pedido de Lunara"
+            />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="true" />
+            <input type="hidden" id="campo-pedido" name="Detalle del pedido" />
+            <input type="hidden" id="campo-total" name="Total del pedido" />
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label
+                  for="nombre-cliente"
+                  class="block text-primary-dark-10 font-medium mb-2"
+                  >Nombre y apellidos *</label
+                >
+                <input
+                  id="nombre-cliente"
+                  name="Nombre y apellidos"
+                  type="text"
+                  autocomplete="name"
+                  required
+                  class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-primary-dark-10"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="email-cliente"
+                  class="block text-primary-dark-10 font-medium mb-2"
+                  >Correo electrónico *</label
+                >
+                <input
+                  id="email-cliente"
+                  name="Correo de contacto"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-primary-dark-10"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="telefono-cliente"
+                  class="block text-primary-dark-10 font-medium mb-2"
+                  >Teléfono *</label
+                >
+                <input
+                  id="telefono-cliente"
+                  name="Teléfono"
+                  type="tel"
+                  autocomplete="tel"
+                  required
+                  class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-primary-dark-10"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="observaciones"
+                  class="block text-primary-dark-10 font-medium mb-2"
+                  >Observaciones (opcional)</label
+                >
+                <input
+                  id="observaciones"
+                  name="Observaciones"
+                  type="text"
+                  placeholder="Indicaciones adicionales"
+                  class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-primary-dark-10"
+                />
+              </div>
+            </div>
+
+            <p class="text-sm text-gray-500">
+              * Campos obligatorios. Al enviar, utilizaremos estos datos
+              únicamente para gestionar y responder a tu solicitud de pedido.
+            </p>
+
+            <button
+              id="btn-enviar-pedido"
+              type="submit"
+              class="bg-primary-dark-10 text-white px-7 py-3 rounded-lg hover:bg-primary-dark-30 transition font-medium"
+            >
+              Enviar pedido
+            </button>
+            <p
+              id="mensaje-error"
+              class="hidden text-red-700 text-sm"
+              role="alert"
+            ></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-primary-00 py-12 text-center">
+      <h2
+        class="text-5xl font-light text-primary-dark-10 tracking-widest transition-all duration-500 ease-in-out hover:tracking-[0.8em] hover:text-primary-dark-30 cursor-pointer"
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      >
+        LUNARA
+      </h2>
+      <p class="text-gray-600 mt-4">
+        © 2026 Lunara. Todos los derechos reservados.
+      </p>
+    </footer>
+
+    <script>
+      const carritoContainer = document.getElementById("carrito-container");
+      const contador = document.getElementById("contador-carrito");
+      const totalElemento = document.getElementById("total");
+      const resumenPedido = document.getElementById("resumen-pedido");
+      const carritoVacio = document.getElementById("carrito-vacio");
+      const formPedido = document.getElementById("form-pedido");
+
+      function leerCarrito() {
+        try {
+          const datos = JSON.parse(localStorage.getItem("carrito")) || [];
+          return Array.isArray(datos) ? datos : [];
+        } catch (error) {
+          console.error("No se pudo leer el carrito:", error);
+          return [];
+        }
+      }
+
+      let carrito = leerCarrito();
+
+      function guardarCarrito() {
+        localStorage.setItem("carrito", JSON.stringify(carrito));
+      }
+
+      function formatoEuro(valor) {
+        return new Intl.NumberFormat("es-ES", {
+          style: "currency",
+          currency: "EUR",
+        }).format(Number(valor) || 0);
+      }
+
+      function actualizarContador() {
+        contador.textContent = carrito.reduce(
+          (suma, producto) => suma + (Number(producto.cantidad) || 0),
+          0,
+        );
+      }
+
+      function renderCarrito() {
+        carritoContainer.innerHTML = "";
+        let total = 0;
+
+        carrito.forEach((producto, index) => {
+          const precio = Number(producto.precio) || 0;
+          const cantidad = Math.max(1, Number(producto.cantidad) || 1);
+          total += precio * cantidad;
+
+          const tarjeta = document.createElement("article");
+          tarjeta.className =
+            "flex flex-col sm:flex-row sm:items-center gap-4 bg-white rounded-2xl shadow-lg p-4";
+
+          const imagen = document.createElement("img");
+          imagen.src = producto.img || "img/producto_lenceria1.webp";
+          imagen.alt = producto.nombre || "Producto Lunara";
+          imagen.className = "w-32 h-32 object-cover rounded-lg";
+          imagen.onerror = () => {
+            imagen.style.display = "none";
+          };
+
+          const informacion = document.createElement("div");
+          informacion.className = "flex-1";
+
+          const nombre = document.createElement("h2");
+          nombre.className = "text-xl font-bold text-primary-dark-10";
+          nombre.textContent = producto.nombre || "Producto";
+
+          const precioTexto = document.createElement("p");
+          precioTexto.className = "text-gray-600 mb-2";
+          precioTexto.textContent = formatoEuro(precio) + " por unidad";
+
+          const opciones = document.createElement("p");
+          opciones.className = "text-gray-700 mb-3";
+          opciones.textContent = `Talla: ${producto.talla || "No indicada"} · Color: ${producto.color || "No indicado"}`;
+
+          const controles = document.createElement("div");
+          controles.className = "flex items-center flex-wrap gap-3";
+
+          const menos = document.createElement("button");
+          menos.type = "button";
+          menos.textContent = "−";
+          menos.setAttribute("aria-label", "Reducir cantidad");
+          menos.className = "bg-gray-200 px-3 py-1 rounded";
+          menos.addEventListener("click", () => cambiarCantidad(index, -1));
+
+          const cantidadTexto = document.createElement("span");
+          cantidadTexto.textContent = cantidad;
+
+          const mas = document.createElement("button");
+          mas.type = "button";
+          mas.textContent = "+";
+          mas.setAttribute("aria-label", "Aumentar cantidad");
+          mas.className = "bg-gray-200 px-3 py-1 rounded";
+          mas.addEventListener("click", () => cambiarCantidad(index, 1));
+
+          const eliminar = document.createElement("button");
+          eliminar.type = "button";
+          eliminar.textContent = "Eliminar";
+          eliminar.className = "text-primary-dark-10 underline";
+          eliminar.addEventListener("click", () => eliminarProducto(index));
+
+          controles.append(menos, cantidadTexto, mas, eliminar);
+          informacion.append(nombre, precioTexto, opciones, controles);
+          tarjeta.append(imagen, informacion);
+          carritoContainer.appendChild(tarjeta);
+        });
+
+        totalElemento.textContent = formatoEuro(total);
+        carritoVacio.classList.toggle("hidden", carrito.length > 0);
+        resumenPedido.classList.toggle("hidden", carrito.length === 0);
+        actualizarContador();
+      }
+
+      function cambiarCantidad(index, cambio) {
+        if (!carrito[index]) return;
+        carrito[index].cantidad = Math.max(
+          1,
+          (Number(carrito[index].cantidad) || 1) + cambio,
+        );
+        guardarCarrito();
+        renderCarrito();
+      }
+
+      function eliminarProducto(index) {
+        carrito.splice(index, 1);
+        guardarCarrito();
+        renderCarrito();
+      }
+
+      formPedido.addEventListener("submit", (evento) => {
+        if (carrito.length === 0) {
+          evento.preventDefault();
+          alert("Tu carrito está vacío.");
+          return;
+        }
+
+        const productosInvalidos = carrito.some(
+          (producto) =>
+            !producto.nombre ||
+            !producto.talla ||
+            !producto.color ||
+            !(Number(producto.cantidad) > 0) ||
+            !(Number(producto.precio) >= 0),
+        );
+
+        if (productosInvalidos) {
+          evento.preventDefault();
+          const mensaje = document.getElementById("mensaje-error");
+          mensaje.textContent =
+            "Hay un producto sin talla, color o datos válidos. Vuelve al producto, selecciona las opciones y añádelo otra vez.";
+          mensaje.classList.remove("hidden");
+          return;
+        }
+
+        const detalle = carrito
+          .map((producto, indice) => {
+            const cantidad = Number(producto.cantidad);
+            const precio = Number(producto.precio);
+            return [
+              `Producto ${indice + 1}: ${producto.nombre}`,
+              `Talla: ${producto.talla}`,
+              `Color: ${producto.color}`,
+              `Cantidad: ${cantidad}`,
+              `Precio unitario: ${formatoEuro(precio)}`,
+              `Subtotal: ${formatoEuro(precio * cantidad)}`,
+            ].join("\n");
+          })
+          .join("\n\n");
+
+        const total = carrito.reduce(
+          (suma, producto) =>
+            suma + Number(producto.precio) * Number(producto.cantidad),
+          0,
+        );
+
+        document.getElementById("campo-pedido").value = detalle;
+        document.getElementById("campo-total").value = formatoEuro(total);
+        // No vaciamos el carrito aquí: se conserva por si el envío falla.
+      });
+
+      renderCarrito();
+    </script>
+  </body>
+</html>
