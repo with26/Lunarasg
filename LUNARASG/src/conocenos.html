@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lunara | Moda cómoda y natural para toda la familia</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=Nunito:wght@500;800&family=Quicksand:wght@400;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary-dark-30': '#8A5C3D',
+            'primary-dark-20': '#4C6A92',
+            'primary-dark-10': '#626F47',
+            'primary-00': '#f5ecd5d2',
+            'primary-light-10': '#C9B7E6',
+            'primary-light-20': '#B6E2D3',
+            'primary-light-30': '#F7E27D',
+          },
+          fontFamily: {
+            light: ['Cormorant Garamond', 'serif'],
+            medium: ['Quicksand', 'sans-serif'],
+            bold: ['Nunito', 'sans-serif'],
+          },
+          fontSize: {
+            'x-small': '0.5rem',
+            'small': '1rem',
+            'medium': '1.5rem',
+            'large': '2rem',
+            'x-large': '2.5rem',
+            'xx-large': '9rem',
+          },
+          fontWeight: {
+            'extra-light': '150',
+            'regular': '500',
+          },
+          letterSpacing: {
+            widest: '0.3em',
+            superwide: '0.7em',
+            ultrawide: '7em',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-primary-00 font-light scroll-smooth overflow-x-hidden">
+
+  <!-- Header Conócenos con nav fijo -->
+  <header class="relative bg-cover bg-center">
+
+    <!-- Barra de navegación fija -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-primary-00 flex justify-between items-center px-6 py-3 shadow-md">
+
+      <!-- Logo a la izquierda -->
+      <a href="index.html" class="flex items-center">
+        <img src="img/logo_lunara.webp" alt="Lunara Logo"
+          class="h-28 w-28 rounded-full object-cover shadow-lg border-4 border-primary-dark-10" />
+      </a>
+
+      <!-- Menú desktop -->
+      <ul id="menu-items" class="hidden md:flex gap-8 text-small text-primary-dark-10 font-medium items-center"
+        aria-label="Menú de navegación principal">
+
+        <li><a href="index.html" class="hover:text-primary-dark-30">Inicio</a></li>
+        <li><a href="#conocenos" class="hover:text-primary-dark-30">Conócenos</a></li>
+        <li><a href="tienda.html" class="hover:text-primary-dark-30">Tienda</a></li>
+      </ul>
+
+      <!-- Carrito -->
+      <div class="hidden md:flex items-center gap-6">
+        <a href="carrito.html" class="relative">
+          <img src="img/icn_carrito.webp" alt="Carrito" class="h-8 w-8">
+          <span id="contador-carrito"
+            class="absolute -top-2 -right-2 bg-primary-dark-10 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center">
+            0
+          </span>
+        </a>
+      </div>
+
+      <!-- Botón hamburguesa (solo móvil) -->
+      <button id="menu-btn" class="md:hidden text-primary-dark-10 text-3xl focus:outline-none">
+        &#9776;
+      </button>
+
+    </nav>
+
+    <!-- Menú móvil -->
+    <ul id="mobile-menu"
+      class="md:hidden absolute top-[80px] left-0 w-full bg-primary-00 text-primary-dark-10 text-center text-lg font-medium hidden z-50"
+      aria-label="Menú de navegación móvil">
+      <li class="py-4 border-b border-primary-dark-10"><a href="index.html">Inicio</a></li>
+      <li class="py-4 border-b border-primary-dark-10"><a href="#conocenos">Conócenos</a></li>
+      <li class="py-4 border-b border-primary-dark-10"><a href="tienda.html">Tienda</a></li>
+      <li class="py-4"><a href="carrito.html">Carrito</a></li>
+    </ul>
+
+  </header>
+
+  <!-- Ajuste del contenido para que no quede debajo del nav -->
+  <main class="pt-32">
+    <!-- Aquí va el contenido de Conócenos -->
+  </main>
+
+
+  <main class="max-w-5xl mx-auto px-6 py-16 space-y-16">
+
+    <!-- Introducción -->
+    <section class="text-center">
+      <h1 class="text-5xl font-bold text-primary-dark-10 mb-4"><em>Bienvenidos a Lunara</em></h1>
+      <p class="text-lg text-gray-700">La historia de Lunara nace del amor por crear y diseñar prendas cómodas y con
+        estilo para todos.</p>
+    </section>
+
+    <!-- Historia personal -->
+    <section class="grid md:grid-cols-2 gap-8 items-center">
+      <img src="img/img_conocenos.webp" alt="Familia Lunara" class="w-full rounded-2xl shadow-lg object-cover">
+      <div>
+        <h2 class="text-3xl font-bold text-primary-dark-10 mb-4 text-center">Nuestra fundadora:<br> Withneidy P.</h2>
+        <p class="text-gray-700 mb-4 text-lg text-center">Venezolana, Ing. Civil de profesión, siempre apasionada
+          con todo lo referente a crear y diseñar. De ahí surge la idea de patronar, confeccionar y crear prendas únicas.</p>
+        <p class="text-gray-700 text-lg text-center">Al convertirme en madre, quise diseñar ropa cómoda, flexible y
+          suave, que permitiera a cada persona moverse libremente sin renunciar al estilo. Así nació la esencia de Lunara.</p>
+      </div>
+    </section>
+
+    <!-- Filosofía de la marca -->
+    <section class="space-y-6">
+      <h2 class="text-3xl font-bold text-primary-dark-10 mb-4">Nuestra filosofía</h2>
+      <p class="text-gray-700 text-lg">En Lunara buscamos la comodidad y el bienestar de quienes usan nuestras prendas. Cada diseño busca que te sientas libre, fresco, sensual y con estilo.</p>
+      <p class="text-gray-700 text-lg">Lunara es una pequeña empresa familiar que busca ofrecer experiencias únicas a cada persona que pruebe nuestros productos.</p>
+    </section>
+
+    <!-- Imagen representativa de la marca -->
+    <section class="text-center">
+      <img src="img/set_spell_img.webp" alt="Ropa Lunara" class="w-full rounded-2xl shadow-lg object-cover">
+    </section>
+
+  </main>
+
+  <!-- Script contador del carrito -->
+  <script>
+    const contador = document.getElementById('contador-carrito');
+    let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+    contador.textContent = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+  </script>
+
+
+  <!-- Conócenos -->
+  <section id="conocenos" class="px-8 py-20 bg-white">
+    <div class="max-w-5xl mx-auto text-center">
+      <h1 class="text-4xl font-bold text-primary-dark-10 mb-6">Conócenos</h1>
+      <p class="text-lg text-gray-700 mb-10 leading-relaxed">
+        En <span class="font-bold text-primary-dark-10">Lunara</span>, creemos en una moda que respira empatía,
+        libertad y conexión con lo natural. Diseñamos ropa con el alma, utilizando materiales suaves y cómodos que te hagan sentir y ser todo lo que tu quieras.
+      </p>
+    </div>
+
+    <!-- Tarjetas de equipo / valores / historia -->
+    <h2 class="text-3xl font-bold text-primary-dark-10 text-center">Nuestra historia, valores y compromiso</h2>
+
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+      <!-- Historia -->
+      <div class="bg-primary-light-20 rounded-lg shadow-lg p-6 text-center">
+        <h3 class="text-medium font-semibold text-primary-dark-10 mb-4">Nuestra Historia</h3>
+        <p class="text-gray-700 text-base leading-relaxed">
+          Lunara nació de un deseo profundo de vestir con intención, belleza, y sensualidad. Cada prenda cuenta una historia de calma,
+          cuidado y creatividad.
+        </p>
+      </div>
+
+      <!-- Valores -->
+      <div class="bg-primary-light-30 rounded-lg shadow-lg p-6 text-center">
+        <h3 class="text-medium font-semibold text-primary-dark-10 mb-4">Nuestros Valores</h3>
+        <p class="text-gray-700 text-base leading-relaxed">
+          Apostamos por la autenticidad, la sostenibilidad y la comodidad. Nuestra ropa está pensada para sentirse bien
+          por dentro y por fuera.
+        </p>
+      </div>
+
+      <!-- Compromiso -->
+      <div class="bg-primary-light-20 rounded-lg shadow-lg p-6 text-center">
+        <h3 class="text-medium font-semibold text-primary-dark-10 mb-4">Nuestro Compromiso</h3>
+        <p class="text-gray-700 text-base leading-relaxed">
+          Trabajamos con proveedores éticos y materiales respetuosos con el planeta,
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de Envíos -->
+  <section id="envios" class="max-w-7xl mx-auto px-8 py-16">
+    <h2 class="text-3xl font-bold text-primary-dark-10 mb-6">Envíos 🚚</h2>
+    <p class="text-gray-700 text-lg mb-4 leading-relaxed">
+      En Lunara ofrecemos <strong>envío gratuito en pedidos superiores a €80</strong>.
+      Trabajamos con empresas de logística confiables para que recibas tus productos de forma rápida y segura,
+      directamente en la puerta de tu hogar.
+      Los tiempos de entrega suelen ser entre 5 y 7 días hábiles según tu ubicación.
+    </p>
+    <p class="text-gray-700 text-lg leading-relaxed">
+      Además, siempre enviamos tus productos empaquetados con cuidado, garantizando que lleguen en perfecto estado.
+    </p>
+  </section>
+
+  <!-- Sección de Devoluciones -->
+  <section id="devoluciones" class="max-w-7xl mx-auto px-8 py-16 bg-primary-00 rounded-2xl shadow-inner mt-8">
+    <h2 class="text-3xl font-bold text-primary-dark-10 mb-6">Devoluciones ♻️</h2>
+    <p class="text-gray-700 text-lg mb-4 leading-relaxed">
+      Queremos que disfrutes de tu experiencia con Lunara. Si algún producto no cumple tus expectativas, puedes realizar
+      la devolución en un plazo de <strong>15 días</strong>.
+      Solo asegúrate de que el producto esté en su estado original y con etiqueta.
+    </p>
+    <p class="text-gray-700 text-lg leading-relaxed">
+      Las devoluciones son fáciles y rápidas: solo contáctanos y te indicaremos el proceso paso a paso, asegurando un
+      reembolso completo o cambio por otro producto.
+    </p>
+  </section>
+
+
+  <!-- Información -->
+  <section id="informacion" class="grid grid-cols-1 md:grid-cols-[auto_500px] gap-6 p-8 w-full">
+
+    <!-- Columna izquierda -->
+    <div class="flex gap-6 justify-start">
+      <!-- Tienda -->
+      <article class="flex flex-col items-center">
+        <h3 class="font-small text-medium text-primary-dark-10 p-6">Tienda</h3>
+        <a href="tienda.html" class="text-small text-primary-dark-10 py-2 hover:underline">CATÁLOGOS</a>
+        <a href="tienda.html#novedades" class="text-small text-primary-dark-10 py-2 hover:underline">NOVEDADES</a>
+        <a href="tienda.html#ofertas" class="text-small text-primary-dark-10 py-2 hover:underline">OFERTAS</a>
+      </article>
+
+      <!-- Conócenos -->
+      <article class="flex flex-col items-center">
+        <h3 class="font-small text-medium text-primary-dark-10 p-6">Conócenos</h3>
+        <a href="conocenos.html#blog" class="text-small text-primary-dark-10 py-2 hover:underline">BLOG</a>
+        <a href="conocenos.html#envios" class="text-small text-primary-dark-10 py-2 hover:underline">ENVÍOS</a>
+        <a href="conocenos.html#devoluciones"
+          class="text-small text-primary-dark-10 py-2 hover:underline">DEVOLUCIONES</a>
+      </article>
+
+      <!-- Contacto -->
+      <article class="flex flex-col items-center">
+        <h3 class="font-small text-medium text-primary-dark-10 p-6">Contacto</h3>
+        <a href="https://www.facebook.com/TU_PAGINA" target="_blank"
+          class="text-small text-primary-dark-10 py-2 hover:underline">FACEBOOK</a>
+        <a href="https://www.instagram.com/TU_USUARIO" target="_blank"
+          class="text-small text-primary-dark-10 py-2 hover:underline">INSTAGRAM</a>
+        <a href="https://wa.me/34685047950" target="_blank"
+          class="text-small text-primary-dark-10 py-2 hover:underline">MÓVIL</a>
+      </article>
+    </div>
+
+    <!-- Tu newsletter -->
+    <article class="max-w-5xl mx-auto bg-primary-light-20 rounded-xl shadow-md px-8 py-10 mt-12">
+      <!-- Encabezado -->
+      <div class="flex items-center gap-3 mb-4">
+        <!-- Ícono -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary-dark-10" viewBox="0 0 20 20"
+          fill="currentColor">
+          <path
+            d="M2.94 6.34A2 2 0 014.64 5h10.72a2 2 0 011.7 1.34l-7.06 4.13a1 1 0 01-1 0L2.94 6.34zM18 8.06v5.94a2 2 0 01-2 2H4a2 2 0 01-2-2V8.06l7.4 4.33a3 3 0 003.2 0L18 8.06z" />
+        </svg>
+        <h3 class="text-medium font-bold text-primary-dark-10">Suscríbete al Newsletter</h3>
+      </div>
+
+      <!-- Descripción -->
+      <p class="text-gray-700 text-small mb-6 max-w-2xl">
+        Recibe novedades, lanzamientos y contenido exclusivo directamente en tu correo electrónico. No hacemos
+        spam.
+      </p>
+
+      <!-- Formulario -->
+      <form action="https://formsubmit.co/withneidysierra@gmail.com" method="POST"
+        class="flex flex-col sm:flex-row gap-4">
+
+        <!-- Campo de correo con etiqueta accesible -->
+        <div class="w-full sm:flex-1">
+          <label for="newsletter-email" class="sr-only">Correo electrónico</label>
+          <input id="newsletter-email" type="email" name="email" required placeholder="Tu email"
+            class="w-full px-4 py-3 rounded-md border border-primary-dark-10 focus:outline-none focus:ring-2 focus:ring-primary-dark-20 text-primary-dark-10 placeholder-gray-500" />
+        </div>
+
+        <!-- Botón -->
+        <button type="submit"
+          class="bg-primary-dark-10 text-white px-6 py-3 rounded-md hover:bg-primary-dark-30 transition font-medium">
+          Suscribirse
+        </button>
+      </form>
+
+    </article>
+  </section>
+
+  <!-- Sección de comentarios -->
+  <section class="max-w-5xl mx-auto px-6 py-16 space-y-8">
+    <h2 class="text-3xl font-bold text-primary-dark-10 mb-4 text-center">Lo que dicen sobre Lunara</h2>
+
+    <!-- Formulario para nuevo comentario -->
+    <form id="form-comentario" class="bg-white rounded-2xl shadow-lg p-8 space-y-4">
+
+      <!-- Campo: Tu nombre -->
+      <div>
+        <label for="nombre-comentario" class="sr-only">Tu nombre</label>
+        <input type="text" id="nombre-comentario" placeholder="Tu nombre" class="w-full border rounded-lg p-2" required>
+      </div>
+
+      <!-- Campo: Tu comentario -->
+      <div>
+        <label for="texto-comentario" class="sr-only">Tu comentario</label>
+        <textarea id="texto-comentario" placeholder="Tu comentario" class="w-full border rounded-lg p-2" rows="4"
+          required></textarea>
+      </div>
+
+      <!-- Botón -->
+      <button type="submit"
+        class="bg-primary-dark-10 text-white px-6 py-3 rounded-lg hover:bg-primary-dark-30 transition font-medium">
+        Publicar comentario
+      </button>
+    </form>
+
+    <!-- Lista de comentarios -->
+    <div id="comentarios-lista" class="space-y-4">
+      <!-- Comentarios se agregarán aquí dinámicamente -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-primary-00 py-12 text-center">
+      <a href="#top">
+        <h2
+          class="text-5xl font-light text-primary-dark-10 tracking-widest transition-all duration-500 ease-in-out hover:tracking-[0.8em] hover:text-primary-dark-30 cursor-pointer">
+          LUNARA
+        </h2>
+      </a>
+      <p class="text-gray-600 mt-4">© 2025 Lunara. Todos los derechos reservados.</p>
+      <!-- Enlace debajo del texto legal -->
+      <a href="politicas.html" class="text-small text-primary-dark-10 hover:underline">
+        Políticas de privacidad | Cambio | Garantía</a>
+    </footer>
+
+
+    <script>
+      //   menu hamburguesa  
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // Función para renderizar comentarios
+      function renderComentarios() {
+        const comentariosLista = document.getElementById('comentarios-lista');
+        comentariosLista.innerHTML = '';
+        const comentarios = JSON.parse(localStorage.getItem('comentarios')) || [];
+        comentarios.forEach((c, index) => {
+          const div = document.createElement('div');
+          div.className = 'bg-white rounded-2xl shadow-md p-6 flex justify-between items-start';
+          div.innerHTML = `
+        <div>
+          <p class="font-bold text-primary-dark-10 mb-2">${c.nombre}</p>
+          <p class="text-gray-700">${c.texto}</p>
+        </div>
+        <button class="text-red-500 font-bold ml-4 hover:text-red-700" onclick="eliminarComentario(${index})">X</button>
+      `;
+          comentariosLista.appendChild(div);
+        });
+      }
+
+      // Función para eliminar comentario
+      function eliminarComentario(indice) {
+        let comentarios = JSON.parse(localStorage.getItem('comentarios')) || [];
+        comentarios.splice(indice, 1);
+        localStorage.setItem('comentarios', JSON.stringify(comentarios));
+        renderComentarios();
+      }
+
+      // Inicializar comentarios al cargar
+      renderComentarios();
+
+      // Manejar formulario
+      document.getElementById('form-comentario').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const nombre = document.getElementById('nombre-comentario').value.trim();
+        const texto = document.getElementById('texto-comentario').value.trim();
+        if (!nombre || !texto) return alert('Por favor completa todos los campos.');
+
+        const comentarios = JSON.parse(localStorage.getItem('comentarios')) || [];
+        comentarios.push({ nombre, texto });
+        localStorage.setItem('comentarios', JSON.stringify(comentarios));
+
+        document.getElementById('nombre-comentario').value = '';
+        document.getElementById('texto-comentario').value = '';
+
+        renderComentarios();
+      });
+    </script>
+
+</body>
+
+</html>
